@@ -98,6 +98,11 @@ What the phone test changed: at Android's default 200 Hz cap, nothing decoded. T
 
 These are design rules, not measured perceptual constants. The study is what measures real confusions.
 
+## Try it
+
+- **Android APK:** [Releases](https://github.com/Anand-240/sparsh/releases) (debug-signed, Android 7.0 or newer).
+- **Web version** (no motor; patterns are drawn on screen): https://anand-240.github.io/sparsh/
+
 ## Run it
 
 Requirements: Node 22 or newer. For the Android app also JDK 21 and the Android SDK (platform 36).
@@ -139,6 +144,10 @@ npm run check        # type-check, engine tests, build, browser tests
 
 - **Engine, 143 tests** (`tests/engine`). 17 cover the walk guide and environment detection: distance and bearing, the turn borders and their hysteresis, the arrival radius, every cue compiling and decoding back, the confirm-or-repeat schedule, a full simulated walk (turn back, turn right, arrive) and still/walking detection with hysteresis. 58 cover the table link against a simulated motor and accelerometer: messages round-trip at 200 Hz and 60 Hz sampling, noise, a knock and tilt never produce a message, and the limits found in the model (signal strength, sample rate, a motor frequency within about 2 Hz of the sample rate, slow motor ring-down) are asserted, not hidden. A message sent once can be misread near those limits, so the Link tab sends every message twice and the receiver rejects it unless both copies agree. The other 68: every one of the 5,000+ messages round-trips through its frame and through a compiled waveform, with known timing and blind; no two messages share a frame; decoding survives 15% timing jitter; invalid messages, damaged patterns and hostile links fail with a readable error.
 - **Browser, 204 checks** (`tests/e2e/run.mjs`). They include the Walk tab (a simulated walk, then a GPS walk with an emulated position and compass: "Turn back, mid" while facing away, "Go straight" after turning, arrival ends the trip, CSV export) and environment detection (a synthetic walking motion switches the pulses to the longer, repeated pattern; lying still switches back). The built app runs in a Chromium browser as an Android phone, with `navigator.vibrate` replaced by a recorder. The test presses the real buttons and checks the exact arrays sent to the motor, the link handling, the tap pad, the full study flow with CSV export, the Link tab (including a loopback: the exact array handed to the motor is turned into a synthetic table vibration and must be read back as the same code), and the layout at 320, 360 and 412 px.
+
+### On the phone (5 Dec 2026)
+
+A scripted run on the realme GT 7T drove the installed app through Chrome DevTools: native app detected, accelerometer at 394 Hz, compass about 4 headings a second, keep-screen-on, the motor badge, the battery answer against `dumpsys battery` (77 = 77), the time against the phone clock, an alarm-usage vibration logged by the vibrator service, Detect reading "still" from the real accelerometer, a `hapticlang://` link opening and playing, a simulated walk to arrival with a confirmed cue, every screen opening, Link listening on the real accelerometer, and no console errors. 22 checks passed. Two of them first failed because the phone was left in Quick mode ("about 70" for 76); they passed in Exact mode.
 
 ### What is not tested yet
 
