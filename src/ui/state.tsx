@@ -3,7 +3,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { MotionWatcher, NO_VIBRATOR, compile, recordOutcome, resolveTiming } from '../engine';
+import { MOTION, MotionWatcher, NO_VIBRATOR, compile, recordOutcome, resolveTiming } from '../engine';
 import type { CodebookId, DeviceProfile, LearnerProfile, Outcome, Pattern, TimingProfile, Trial } from '../engine';
 import { detectDevice, startPattern } from '../platform/haptics';
 import { startSensing } from '../platform/sense';
@@ -140,6 +140,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [motionSpread, setMotionSpread] = useState<number | null>(null);
   const [motionError, setMotionError] = useState<string | null>(null);
   const [sensingPaused, setSensingPaused] = useState(false);
+  // While the app's own motor runs, the accelerometer feels it; Detect must not.
+  const motorBusyUntil = useRef(0);
   // Android stops the sensor when the app leaves the screen; start again on return.
   const [visible, setVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
   useEffect(() => {
@@ -159,6 +161,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setMotionError(null);
     startSensing((samples) => {
       if (!alive) return;
+      if (performance.now() < motorBusyUntil.current) {
+        watcher.reset();
+        return;
+      }
       const reading = watcher.push(samples);
       if (reading.spread !== null) {
         const rounded = Math.round(reading.spread * 10) / 10;
@@ -208,6 +214,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     current.current = null;
     window.clearTimeout(c.timer);
     c.stop();
+    motorBusyUntil.current = performance.now() + MOTION.SETTLE_MS;
     c.resolve(false);
     setPlayback(null);
   }, []);
@@ -218,6 +225,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return new Promise<boolean>((resolve) => {
         const stopOutput = startPattern(pattern, device, { sound: settings.sound });
         const key = ++counter.current;
+        motorBusyUntil.current = performance.now() + pattern.durationMs + MOTION.SETTLE_MS;
         setPlayback({ pattern, startedAt: performance.now(), key });
         setLast(pattern);
         const timer = window.setTimeout(() => {

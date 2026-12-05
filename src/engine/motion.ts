@@ -19,6 +19,9 @@ export const MOTION = {
   MOVING_ABOVE: 0.9,
   /** Become "still" again below this spread, m/s^2. */
   STILL_BELOW: 0.45,
+  /** Ignore the sensor this long after the app's own motor stops, ms: the
+   *  phone's own vibration would otherwise read as walking. */
+  SETTLE_MS: 500,
 } as const;
 
 export interface MotionReading {
@@ -73,6 +76,12 @@ export class MotionWatcher {
     const reading = classifyMotion(this.window, this.current);
     this.current = reading.environment;
     return reading;
+  }
+
+  /** Forget the window (the motor was running). The decision is kept until a
+   *  new full window has been seen. */
+  reset(): void {
+    this.window = [];
   }
 
   get environment(): Environment {

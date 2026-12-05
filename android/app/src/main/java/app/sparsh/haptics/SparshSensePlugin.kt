@@ -1,6 +1,7 @@
 package app.sparsh.haptics
 
 import android.content.Context
+import android.content.res.Configuration
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -270,6 +271,20 @@ class SparshSensePlugin : Plugin() {
     }
 
     /** Sensors are a foreground thing: stop when the app leaves the screen. */
+    /** Whether the phone is in dark mode. */
+    @PluginMethod
+    fun theme(call: PluginCall) {
+        call.resolve(JSObject().put("dark", isNight(context.resources.configuration)))
+    }
+
+    private fun isNight(config: Configuration): Boolean =
+        (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+    override fun handleOnConfigurationChanged(newConfig: Configuration) {
+        super.handleOnConfigurationChanged(newConfig)
+        notifyListeners("theme", JSObject().put("dark", isNight(newConfig)))
+    }
+
     override fun handleOnPause() {
         stopSensing()
         stopCompassNow()

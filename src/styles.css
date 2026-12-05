@@ -37,8 +37,11 @@
   color-scheme: light;
 }
 
+/* Dark theme. In the Android app the phone's setting comes from the native
+   plugin as data-theme, because the WebView's prefers-color-scheme did not
+   follow the phone on the test device. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #10162f;
     --surface: #1a2147;
     --surface-2: #252d5c;
@@ -58,6 +61,27 @@
     --lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.28);
     color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #10162f;
+  --surface: #1a2147;
+  --surface-2: #252d5c;
+  --line: #343d74;
+  --ink: #eef0fa;
+  --muted: #a9b0d6;
+  --accent: #ffc531;
+  --accent-ink: #ffc531;
+  --on-accent: #10162f;
+  --accent-soft: rgba(255, 197, 49, 0.14);
+  --teal: #35d0ba;
+  --teal-fill: #35d0ba;
+  --teal-soft: rgba(53, 208, 186, 0.14);
+  --bad: #ff8b94;
+  --bad-soft: rgba(255, 122, 133, 0.14);
+  --raise: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 -3px 0 rgba(0, 0, 0, 0.28) inset;
+  --lift: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
 }
 
 * {

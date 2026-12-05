@@ -709,6 +709,16 @@ async function detect(browser) {
   check('detect: lying still switches back to "still"', true);
   await page.click('.big-battery');
   check('detect: still plays the normal pattern again', same(await lastVib(page), [L, F, S, G, L, F, L, G, S, G, S, F, S, G, S, G, S]));
+  // The phone's own motor shakes it. Shaking while a pattern plays must not
+  // read as walking (found on the real phone: a still phone said "moving").
+  await page.evaluate(() => {
+    window.__walking = true;
+  });
+  await page.waitForTimeout(3500);
+  check('detect: the app\'s own vibration is not read as walking', /Detected: still/.test(await page.locator('[data-testid=env-note]').textContent()));
+  await page.evaluate(() => {
+    window.__walking = false;
+  });
   await page.click('.btn-stop');
   check('no console errors with detection on', errors.length === 0, errors.join(' | '));
   await context.close();

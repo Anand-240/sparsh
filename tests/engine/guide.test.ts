@@ -172,4 +172,12 @@ group('environment detection', () => {
     w.push(still);
     expect(w.environment).toBe('still');
   });
+  it('reset forgets the window but keeps the decision until a new full window', () => {
+    const w = new MotionWatcher('still');
+    const walk = simulatedWalking(4000);
+    w.push(walk.slice(0, 60));
+    w.reset();
+    expect(w.push(walk.slice(60, 90)).spread).toBeNull();
+    expect(w.environment).toBe('still');
+  });
 });

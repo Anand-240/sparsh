@@ -33,9 +33,11 @@ export interface SparshSensePlugin {
   stop(): Promise<void>;
   addListener(event: 'samples', handler: (batch: SampleBatch) => void): Promise<PluginListenerHandle>;
   addListener(event: 'heading', handler: (h: { deg: number }) => void): Promise<PluginListenerHandle>;
+  addListener(event: 'theme', handler: (t: { dark: boolean }) => void): Promise<PluginListenerHandle>;
   startCompass(): Promise<void>;
   stopCompass(): Promise<void>;
   keepAwake(options: { on: boolean }): Promise<void>;
+  theme(): Promise<{ dark: boolean }>;
 }
 
 interface RawHapticsPlugin {

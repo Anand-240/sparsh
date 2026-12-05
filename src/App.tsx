@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { App as NativeApp } from '@capacitor/app';
 import { HapticError, parseLink } from './engine';
@@ -166,6 +166,35 @@ function Shell() {
     setTab(next);
     window.scrollTo(0, 0);
   }
+
+  // Android Back (also the TalkBack back gesture): stop a playing pattern
+  // first, then step back one level: sub-screen to More, tab to Feel, Feel to
+  // the home screen.
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  const playingRef = useRef(false);
+  playingRef.current = app.playback !== null;
+  useEffect(() => {
+    if (!isNativeApp()) return;
+    let remove: (() => void) | undefined;
+    let alive = true;
+    void NativeApp.addListener('backButton', () => {
+      const now = tabRef.current;
+      if (playingRef.current) app.stop();
+      else if (now === 'compose' || now === 'reply' || now === 'lab') go('more');
+      else if (now !== 'feel') go('feel');
+      else void NativeApp.minimizeApp();
+    }).then((handle) => {
+      if (alive) remove = () => void handle.remove();
+      else void handle.remove();
+    });
+    return () => {
+      alive = false;
+      remove?.();
+    };
+    // go and app.stop only read refs and stable setters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Messages can arrive three ways: the page URL (web playground), the URL the
   // Android app was launched with, or a link opened while the app is running.
