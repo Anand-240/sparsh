@@ -1,0 +1,162 @@
+/* Extra pieces for the Feel, Walk, Learn and Reply screens.
+   Only the variables from styles.css are used here. */
+
+/* "How this works" and similar folded explanations at the foot of a card. */
+.a-how {
+  border-top: 1.5px solid var(--line);
+  padding-top: 4px;
+}
+
+.a-how-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.a-how-body > * {
+  margin: 0;
+}
+
+.a-how-body b {
+  color: var(--ink);
+}
+
+/* A card title with something small beside it (a tag or a link). */
+.a-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.a-head > * {
+  margin: 0;
+}
+
+.a-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent-ink);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.a-cap::first-letter {
+  text-transform: uppercase;
+}
+
+.a-empty {
+  padding: 14px 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-sm);
+  color: var(--muted);
+}
+
+.a-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ----------------------------------------------------------- walk: guiding */
+
+.a-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px 16px;
+  border-radius: var(--r);
+  background: var(--bg);
+  text-align: center;
+}
+
+.a-nav > * {
+  margin: 0;
+}
+
+.a-nav-arrow {
+  width: 148px;
+  height: 148px;
+  color: var(--accent-ink);
+}
+
+.a-nav-cue {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.a-nav-sim {
+  display: block;
+  font-size: 15px;
+  color: var(--accent-ink);
+}
+
+.a-nav-dist {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.a-nav-dist b {
+  font-size: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.a-nav-dist span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.a-nav-wait {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.a-trips .table th,
+.a-trips .table td {
+  padding: 10px 8px;
+  vertical-align: top;
+}
+
+.a-trips .table th:first-child,
+.a-trips .table td:first-child {
+  padding-left: 12px;
+}
+
+.a-trips .table td:first-child {
+  overflow-wrap: anywhere;
+}
+
+.a-trips .table .meta {
+  font-size: 13px;
+}
+
+@media (max-width: 360px) {
+  .a-nav-arrow {
+    width: 128px;
+    height: 128px;
+  }
+  .a-nav-dist b {
+    font-size: 48px;
+  }
+  .a-nav-cue {
+    font-size: 23px;
+  }
+  .a-trips .table {
+    font-size: 13px;
+  }
+}

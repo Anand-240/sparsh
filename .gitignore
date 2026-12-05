@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+tests/e2e/shots
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/app/src/main/assets/public
+android/capacitor-cordova-android-plugins
+*.keystore
+dist-*
+tests/e2e/shots-*

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sparsh themed-icon layer (Android 13+): the long, short, short pulse mark
+     on a 108dp canvas inside the 66dp safe zone. The system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,49 H46 A5,5 0 0,1 46,59 H32 A5,5 0 0,1 32,49 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56,54 A5,5 0 1,0 66,54 A5,5 0 1,0 56,54 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M71,54 A5,5 0 1,0 81,54 A5,5 0 1,0 71,54 Z" />
+</vector>

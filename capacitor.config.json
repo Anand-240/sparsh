@@ -1,0 +1,8 @@
+{
+  "appId": "app.sparsh.haptics",
+  "appName": "Sparsh",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

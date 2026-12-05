@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sparsh adaptive icon foreground. 108x108dp canvas, transparent.
+     Mark = long, short, short pulse (one rounded bar + two dots) in turmeric,
+     inside the 66dp safe zone, with a faint teal ripple arc on each side. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <g id="ripple" fill="none" stroke="#35D0BA" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round">
+    <path d="M81.14 37.04 A32 32 0 0 1 81.14 70.96"/>
+    <path d="M26.86 70.96 A32 32 0 0 1 26.86 37.04"/>
+  </g>
+  <g id="mark" fill="#FFC531">
+    <rect x="27" y="49" width="24" height="10" rx="5"/>
+    <circle cx="61" cy="54" r="5"/>
+    <circle cx="76" cy="54" r="5"/>
+  </g>
+</svg>

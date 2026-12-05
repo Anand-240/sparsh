@@ -1,0 +1,346 @@
+/* Link, Lab and Compose screens. Uses only the tokens from styles.css. */
+
+/* ------------------------------------------------------ segmented control */
+/* A Choice wrapped in .b-seg reads as one control with equal parts. */
+
+.b-seg .choice-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+}
+
+.b-seg .chip {
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  line-height: 1.15;
+}
+
+.b-seg .chip-on {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--raise);
+}
+
+.b-seg-quiet .choice-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- shared bits */
+
+.b-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.b-stack > * {
+  margin: 0;
+}
+
+.b-help {
+  border-top: 1.5px solid var(--line);
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.b-help > :not(summary) {
+  margin: 0 0 8px;
+}
+
+.b-help ol,
+.b-help ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.b-help b {
+  color: var(--ink);
+}
+
+.b-sub {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+}
+
+.b-tag {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------- link */
+
+.b-scope-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+
+.b-scope-box > * {
+  margin: 0;
+}
+
+.b-scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.b-scope-box .scope {
+  height: 96px;
+  background: var(--surface);
+}
+
+.b-scope-box .facts > div {
+  background: var(--surface);
+}
+
+.b-heard-item {
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  min-height: 0;
+}
+
+.b-heard-item .code-inline {
+  background: var(--surface);
+}
+
+.b-heard-item details summary {
+  font-size: 15px;
+}
+
+/* -------------------------------------------------------------------- lab */
+
+.b-blocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.b-blocks li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.b-blocks li span:first-child {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.b-blocks .b-done span:first-child {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.b-blocks .b-now {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--accent-soft);
+}
+
+.b-blocks .b-now span:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.b-trial-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.b-trial-head strong {
+  font-size: 20px;
+}
+
+/* Accuracy chart: one bar per code, the thin line is the 95% interval. */
+
+.b-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.b-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.b-metric > * {
+  margin: 0;
+}
+
+.b-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.b-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+
+.b-bar-label b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-bar-track {
+  position: relative;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.b-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 8px;
+  background: var(--accent);
+}
+
+.b-bar-base .b-bar-fill {
+  background: var(--muted);
+}
+
+.b-bar-ci {
+  position: absolute;
+  top: 50%;
+  height: 12px;
+  margin-top: -6px;
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+}
+
+.b-bar-ci::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.b-bar-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.b-bar-meta {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.b-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.b-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.b-empty > * {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- compose */
+
+.b-share {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.b-share > * {
+  margin: 0;
+}
+
+.b-share .linkbox .eyebrow {
+  font-size: 13px;
+}
+
+/* Short numbers stay two to a row, even on small phones. */
+.facts.b-facts2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.b-facts2 dd {
+  font-size: 17px;
+}
+
+.b-seg .chip {
+  transition: none;
+}
