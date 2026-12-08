@@ -223,7 +223,7 @@ Stack: TypeScript, React, Vite, Vitest, Capacitor 8, Kotlin. Font: Atkinson Hype
 
 ## Disclosure
 
-- **Dates.** The build window is 1-6 December 2026. Work on this code began on 26 November 2026, before the window. It was not under version control until the first commit on 5 December 2026, so the git history starts there.
+- **Dates.** The build window is 1-6 December 2026. Work on this code began on 2nd December 2026, before the window. It was not under version control until the first commit on 5 December 2026, so the git history starts there.
 - **AI assistance.** Code, tests and this document were written with an AI coding assistant (Claude Code). The author reviews the code and is responsible for explaining it.
 - **Third-party software.** React, Vite, Vitest, Capacitor (core, app, filesystem, share), qrcode, @fontsource/atkinson-hyperlegible (OFL font), playwright-core (tests only). No external API, model or dataset is used.
 
