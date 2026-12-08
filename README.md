@@ -157,7 +157,7 @@ What these runs changed:
 
 - Detect said "moving" for a phone lying on a desk, just after the app had played a pattern: the phone had felt its own motor. Detection now ignores the sensor while the motor runs and for 0.5 s after.
 - Android Back did nothing. It now works as above (it is also the TalkBack back gesture).
-- The phone was in dark mode but the app showed the light theme: the WebView's `prefers-color-scheme` did not follow the phone. The Kotlin plugin now reports the phone's dark mode and the app sets the theme from it. Checked on a cold start in dark mode; switching the phone's mode while the app is open is not yet checked on the device.
+- The phone was in dark mode but the app showed the light theme: the WebView's `prefers-color-scheme` did not follow the phone. The Kotlin plugin now reports the phone's dark mode and the app sets the theme from it. Checked on a cold start in dark mode, and on 8 Dec 2026 by switching the phone between dark and light while the app was open (4 checks: the theme followed both ways without a reload).
 
 ### What is not tested yet
 
